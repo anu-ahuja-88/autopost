@@ -1,0 +1,15 @@
+.env
+secrets/
+runs/
+backlog/
+history.json
+performance.json
+PAUSED
+__pycache__/
+.pytest_cache/
+models/
+reference/
+.coverage
+ideas.json
+POSTED.md
+*.raw.wav

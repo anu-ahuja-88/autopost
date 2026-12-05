@@ -1,0 +1,159 @@
+{
+  "_doc": "Colour themes per template. spec.<template>.theme picks one (default = first). Keep text contrast >= 4.5:1.",
+  "listreel": {
+    "noir-gold": {
+      "bg": "#050504",
+      "glow": "#17120d",
+      "accent": "#c8946e",
+      "accentHi": "#e6b583",
+      "ink": "#f3efe7",
+      "muted": "#8d847b",
+      "accentRgb": "200,148,110"
+    },
+    "ocean": {
+      "bg": "#04101a",
+      "glow": "#0b2436",
+      "accent": "#3aa7c9",
+      "accentHi": "#7fd8f0",
+      "ink": "#eef7fb",
+      "muted": "#7f97a6",
+      "accentRgb": "58,167,201"
+    },
+    "cream": {
+      "bg": "#efe6d6",
+      "glow": "#fbf6ec",
+      "accent": "#b5552d",
+      "accentHi": "#b5552d",
+      "ink": "#21170f",
+      "muted": "#8a7a68",
+      "accentRgb": "181,85,45"
+    },
+    "forest": {
+      "bg": "#07120c",
+      "glow": "#13281b",
+      "accent": "#5fb37f",
+      "accentHi": "#a6e3b9",
+      "ink": "#eef6f0",
+      "muted": "#7f9887",
+      "accentRgb": "95,179,127"
+    },
+    "berry": {
+      "bg": "#14060f",
+      "glow": "#2d0f22",
+      "accent": "#e0559a",
+      "accentHi": "#ff9ccb",
+      "ink": "#fbeff5",
+      "muted": "#a07f90",
+      "accentRgb": "224,85,154"
+    }
+  },
+  "howto": {
+    "latte": {
+      "paper": "#f4efe7",
+      "ink": "#1d1712",
+      "soft": "#6d5f52",
+      "acc": "#a0643a",
+      "line": "#e2d6c6",
+      "card": "#fffdf9",
+      "tint": "#f3e6d6",
+      "accSoft": "#d9a07a",
+      "bgA": "#fbf8f3",
+      "bgB": "#ece3d6",
+      "dots": "#e7d9c8"
+    },
+    "sage": {
+      "paper": "#eef2ea",
+      "ink": "#1c2a22",
+      "soft": "#56685c",
+      "acc": "#2f7a55",
+      "line": "#d3dfd5",
+      "card": "#fbfdfb",
+      "tint": "#dcebe1",
+      "accSoft": "#8fc3a6",
+      "bgA": "#f7faf5",
+      "bgB": "#e0e9dc",
+      "dots": "#cfdcd2"
+    },
+    "midnight": {
+      "paper": "#12141c",
+      "ink": "#f1f2f6",
+      "soft": "#9aa0b4",
+      "acc": "#8aa4ff",
+      "line": "#2a2f40",
+      "card": "#1b1f2b",
+      "tint": "#262c3f",
+      "accSoft": "#4a5fa8",
+      "bgA": "#1d2233",
+      "bgB": "#0b0d13",
+      "dots": "#323850"
+    },
+    "coral": {
+      "paper": "#fff1ec",
+      "ink": "#2a1714",
+      "soft": "#7a5a52",
+      "acc": "#cf4a34",
+      "line": "#f3d6cc",
+      "card": "#fffaf8",
+      "tint": "#fde1d8",
+      "accSoft": "#f2a08f",
+      "bgA": "#fff8f5",
+      "bgB": "#fbe0d6",
+      "dots": "#f0d2c8"
+    },
+    "plum": {
+      "paper": "#f6eff6",
+      "ink": "#231a26",
+      "soft": "#6d5b70",
+      "acc": "#8a3f9a",
+      "line": "#e6d6e8",
+      "card": "#fffbff",
+      "tint": "#efdff1",
+      "accSoft": "#c79ad1",
+      "bgA": "#fcf8fc",
+      "bgB": "#eadcec",
+      "dots": "#e2d0e5"
+    }
+  },
+  "story": {
+    "ember": {
+      "bg": "#0a0a0c",
+      "ink": "#f4f2ef",
+      "muted": "#8b8792",
+      "card": "#16161b",
+      "line": "#2a2a33",
+      "warm": "#f07a45",
+      "good": "#3ddc84",
+      "cool": "#7c8cff"
+    },
+    "volt": {
+      "bg": "#08090f",
+      "ink": "#f2f4fb",
+      "muted": "#8a90a6",
+      "card": "#141726",
+      "line": "#262b44",
+      "warm": "#ff5c8a",
+      "good": "#4ef0c4",
+      "cool": "#8f7bff"
+    },
+    "solar": {
+      "bg": "#0c0a06",
+      "ink": "#f7f3ea",
+      "muted": "#938a78",
+      "card": "#1a1710",
+      "line": "#302a1e",
+      "warm": "#ffb020",
+      "good": "#57e38b",
+      "cool": "#5ab8ff"
+    },
+    "glacier": {
+      "bg": "#060b10",
+      "ink": "#eef6fb",
+      "muted": "#7f95a6",
+      "card": "#111b25",
+      "line": "#22313f",
+      "warm": "#ff7a59",
+      "good": "#3fe0d0",
+      "cool": "#5aa9ff"
+    }
+  }
+}

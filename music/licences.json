@@ -1,0 +1,12 @@
+{
+  "note": "Only tracks listed here are used. Add a track by dropping the mp3 in this folder and adding an entry with its licence and source page.",
+  "tracks": [
+    {"file": "holizna-poor-but-happy.mp3", "title": "Poor, But Happy", "artist": "Holizna", "licence": "CC0 1.0", "source": "https://opengameart.org/content/happy-lo-fi-lofi-collection"},
+    {"file": "holizna-blue-skies.mp3", "title": "Blue Skies", "artist": "Holizna", "licence": "CC0 1.0", "source": "https://opengameart.org/content/happy-lo-fi-lofi-collection"},
+    {"file": "holizna-letting-go-of-the-past.mp3", "title": "Letting Go Of The Past", "artist": "Holizna", "licence": "CC0 1.0", "source": "https://opengameart.org/content/happy-lo-fi-lofi-collection"},
+    {"file": "holizna-puppy-love.mp3", "title": "Puppy Love", "artist": "Holizna", "licence": "CC0 1.0", "source": "https://opengameart.org/content/happy-lo-fi-lofi-collection"},
+    {"file": "holizna-clouds.mp3", "title": "Clouds", "artist": "Holizna", "licence": "CC0 1.0", "source": "https://opengameart.org/content/happy-lo-fi-lofi-collection"},
+    {"file": "holizna-happy-but-a-little-off.mp3", "title": "Happy, but a little off", "artist": "Holizna", "licence": "CC0 1.0", "source": "https://opengameart.org/content/happy-lo-fi-lofi-collection"},
+    {"file": "holizna-new-shoes.mp3", "title": "New Shoes", "artist": "Holizna", "licence": "CC0 1.0", "source": "https://opengameart.org/content/happy-lo-fi-lofi-collection"}
+  ]
+}

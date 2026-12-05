@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(autopost)",
+      "Bash(python -m pipeline prepare:*)",
+      "Bash(python -m pipeline produce:*)",
+      "Bash(python -m pipeline publish:*)",
+      "Bash(python -m pipeline stock:*)",
+      "Bash(python -m pipeline backlog:*)",
+      "Bash(python -m pipeline backlog-post:*)",
+      "Bash(python -m pipeline status:*)",
+      "Bash(python -m pipeline pause:*)",
+      "Bash(python -m pipeline.spec:*)",
+      "Bash(python -m pipeline.ideas:*)",
+      "Read(./**)",
+      "Glob(./**)",
+      "Grep(./**)",
+      "Edit(./runs/**)",
+      "WebSearch"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./secrets/**)",
+      "Read(../**)",
+      "Edit(./runs/*/qa.json)",
+      "Edit(./runs/*/check.json)",
+      "Edit(./runs/*/music.json)",
+      "Edit(./backlog/**)",
+      "Edit(./.env)",
+      "Edit(./secrets/**)"
+    ]
+  }
+}

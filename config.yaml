@@ -1,0 +1,114 @@
+# AlchemistAI autopost settings. Change these freely; the pipeline reads them every run.
+
+schedule:
+  post_time: "17:30"          # local PC time; Task Scheduler is set from this by `python -m pipeline.schedule install`
+  timezone_note: "NZ time while the PC is in NZ"
+
+accounts:
+  instagram_username: alchem1stai
+  tiktok_username: ""         # fill in once the TikTok app is connected
+
+templates:
+  # Relative weights for picking a template. insights.py nudges these once there are stats.
+  weights: { listreel: 1.0, howto: 0.0, story: 0.0 }   # voiced templates paused 2026-12-05 until the voice is fixed
+
+rules:
+  no_repeat_days: 0           # 0 = never repeat a topic (or one too similar); POSTED.md lists them all
+  min_seconds: 12
+  max_seconds: 60
+  max_hashtags: 3
+  auto_dm: false              # true once comment-keyword DMs are automated; until then no "Comment X" CTAs
+  ai_label: false             # sets Instagram's is_ai_generated label on the reel
+  banned_terms:               # never on screen or in a caption (case-insensitive)
+    - BNZ
+    - Bank of New Zealand
+    - Arnie
+    - journal
+    - payslip
+    - salary
+  hype_words:                 # AlchemistAI voice: flat and dry, none of these
+    - game-changer
+    - game changer
+    - mind-blowing
+    - mind blowing
+    - insane
+    - crazy
+    - revolutionary
+    - unlock
+    - supercharge
+    - skyrocket
+    - secret weapon
+    - you won't believe
+
+research:
+  youtube_queries:
+    - claude ai tutorial
+    - claude ai
+    - chatgpt prompts
+    - ai tools
+    - ai for business
+    - ai design
+  # Reddit blocks scripted access; the agent searches it with web search instead.
+  # Public creator/business accounts read via Business Discovery (needs the Meta token). Checked 2026-12-04: all
+  # active and showing likes (scoring needs likes). Personal accounts and hidden-likes accounts can't be used.
+  instagram_watchlist:
+    # AI-tool creators doing list/how-to formats like ours
+    - tonistelk
+    - jayantcreates.ai
+    - godofprompt
+    - heyshrutimishra
+    - chatgptricks
+    - evolving.ai
+    # Claude/Anthropic and AI news (what's new this week)
+    - claudeai
+    - anthropicai
+    - therundownai
+    - rowancheung
+    - bensbites
+    # AI for small business owners (our audience)
+    - sabrina_ramonov
+    - montylans
+  # Hashtag search needs Meta's "Instagram Public Content Access" app review; off until that is approved.
+  instagram_hashtags: []      # was [claudeai, aitools, aiautomation]
+  max_signals: 40
+
+ideas:                        # the idea bank (ideas.json); see pipeline/ideas.py
+  min_score:                  # research hits at or above this go into the bank
+    instagram: 1.5            # likes vs that account's median
+    youtube: 2.0              # views vs channel followers
+  max_new_per_day: 8
+  show: 12                    # open ideas handed to the daily run in context.json
+  webscan_every_days: 7
+
+music:
+  voice_bed_volume: 0.10      # music under a voiceover
+  solo_volume: 0.55           # music when there is no voiceover (list reels)
+  avoid_last: 3               # don't reuse a track used in the last N posts
+
+instagram:
+  graph_version: v24.0
+  share_to_feed: true
+
+tiktok:
+  mode: inbox                 # inbox (draft, you tap Post) until the app passes TikTok's audit, then: direct
+  privacy_level: PUBLIC_TO_EVERYONE
+
+notify:
+  enabled: true
+  env_file: ../../life-os/scripts/.env  # reuses GMAIL_USER / GMAIL_APP_PASSWORD from the /gn email
+  to: []                              # extra recipients (e.g. Patrick); GMAIL_USER always gets it
+
+# Ideas that always fit a template. Used when research is thin or everything trending was already posted.
+evergreen_ideas:
+  - { template: listreel, topic: "8 logo styles for one fake business, one Claude prompt each" }
+  - { template: listreel, topic: "6 website hero styles for one fake shop" }
+  - { template: listreel, topic: "10 canvas animation styles you can ask Claude for" }
+  - { template: listreel, topic: "6 business card designs for a fake tradie" }
+  - { template: listreel, topic: "8 menu designs for one fake café" }
+  - { template: listreel, topic: "6 Instagram post templates for a fake gym" }
+  - { template: howto, topic: "How to reply to Google reviews with Claude" }
+  - { template: howto, topic: "How to chase an unpaid invoice with Claude" }
+  - { template: howto, topic: "How to make a logo with Claude" }
+  - { template: howto, topic: "How to turn a voice memo into a quote with Claude" }
+  - { template: howto, topic: "How to write a job ad with Claude" }
+  - { template: howto, topic: "How to plan a week of meals with Claude" }
