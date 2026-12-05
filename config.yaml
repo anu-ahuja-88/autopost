@@ -86,6 +86,9 @@ music:
   avoid_last: 3               # don't reuse a track used in the last N posts
 
 instagram:
+  # manual = no API post; Anu gets the video by email and posts it in the Instagram app with a trending sound.
+  # Switched 2026-12-05: API-posted reels got 6-18 views vs 100-310 for in-app posts. Back to api if that is disproved.
+  mode: manual
   graph_version: v24.0
   share_to_feed: true
 

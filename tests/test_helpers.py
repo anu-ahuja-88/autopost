@@ -107,3 +107,23 @@ def test_inside_and_valid_day(tmp_path):
         inside(tmp_path / "runs" / ".." / "x", tmp_path / "runs")
     with pytest.raises(ValueError):
         valid_day("../2026")
+
+
+def test_notify_attaches_files(monkeypatch, tmp_path):
+    from pipeline import notify
+    f = tmp_path / "final.mp4"
+    f.write_bytes(b"\x00" * 10)
+    sent = {}
+
+    class FakeSMTP:
+        def __init__(self, *a, **k): pass
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def login(self, u, p): pass
+        def send_message(self, msg): sent["msg"] = msg
+
+    monkeypatch.setattr(notify, "_creds", lambda cfg: ("me@example.com", "pw"))
+    monkeypatch.setattr(notify.smtplib, "SMTP_SSL", FakeSMTP)
+    assert notify.send("s", "b", {"notify": {"enabled": True, "to": []}}, attachments=[f])
+    names = [p.get_filename() for p in sent["msg"].iter_attachments()]
+    assert names == ["final.mp4"]

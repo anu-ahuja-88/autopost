@@ -22,6 +22,9 @@ def sandbox(tmp_path, monkeypatch):
     monkeypatch.setattr(cli.notify, "send", lambda *a, **k: True)
     monkeypatch.setattr(cli, "RUNS", tmp_path / "runs")
     monkeypatch.setattr(cli, "today", lambda: "2026-12-10")
+    cfg = common.load_config()
+    cfg["instagram"]["mode"] = "api"  # tests exercise the API path unless they switch to manual themselves
+    monkeypatch.setattr(cli, "load_config", lambda: cfg)
     return tmp_path
 
 
@@ -203,3 +206,20 @@ def test_cover_ms_howto_uses_title_card(tmp_path):
 def test_cover_ms_story_uses_hook_payoff(tmp_path):
     common.write_json(tmp_path / "timing.json", {"segments": [{"id": "s0", "start": 0, "end": 2.0}]})
     assert cli.cover_ms(tmp_path, {"template": "story"}) == 1600
+
+
+def test_instagram_manual_mode_skips_api_and_emails_video(sandbox, listreel_spec, monkeypatch):
+    folder = make_ready(sandbox / "runs" / "r1", listreel_spec)
+    cfg = common.load_config()
+    cfg["instagram"]["mode"] = "manual"
+    monkeypatch.setattr(cli, "load_config", lambda: cfg)
+    monkeypatch.setattr(cli.tokens, "current", lambda: {"ig_token": "T", "tiktok_access_token": "A"})
+    called = {"ig": False}
+    monkeypatch.setattr(cli.publish_ig, "publish", lambda *a, **k: called.update(ig=True) or {"ig_media_id": "M"})
+    monkeypatch.setattr(cli.publish_tiktok, "publish", lambda v, c, cfg, **k: {"tiktok_publish_id": "P", "tiktok_mode": "inbox"})
+    sent = {}
+    monkeypatch.setattr(cli.notify, "send", lambda subj, body, cfg=None, attachments=(): sent.update(body=body, att=list(attachments)) or True)
+    assert cli.main(["publish", str(folder), "--day", "2026-12-10"]) == 0
+    rec = history.load()[-1]
+    assert called["ig"] is False and rec["ig_mode"] == "manual" and rec["published"]
+    assert "post it yourself" in sent["body"] and sent["att"][0].name == "final.mp4"

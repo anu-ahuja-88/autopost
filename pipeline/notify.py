@@ -9,7 +9,7 @@ import smtplib
 import sys
 from email.message import EmailMessage
 from pathlib import Path
-from typing import Any
+from typing import Any, Sequence
 
 from dotenv import dotenv_values
 
@@ -26,7 +26,10 @@ def _creds(cfg: dict[str, Any]) -> tuple[str, str]:
     return user, pw
 
 
-def send(subject: str, body: str, cfg: dict[str, Any] | None = None) -> bool:
+MAX_ATTACH_BYTES = 20 * 1024 * 1024  # Gmail's limit is 25 MB including encoding overhead
+
+
+def send(subject: str, body: str, cfg: dict[str, Any] | None = None, attachments: Sequence[Path] = ()) -> bool:
     cfg = cfg or load_config()
     if not cfg["notify"].get("enabled"):
         return False
@@ -36,7 +39,13 @@ def send(subject: str, body: str, cfg: dict[str, Any] | None = None) -> bool:
         msg["Subject"], msg["From"] = subject, f"AlchemistAI autopost <{user}>"
         msg["To"] = ", ".join([user, *cfg["notify"].get("to", [])])
         msg.set_content(body)
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as s:
+        for f in attachments:
+            if f.exists() and f.stat().st_size <= MAX_ATTACH_BYTES:
+                msg.add_attachment(f.read_bytes(), maintype="video" if f.suffix == ".mp4" else "application",
+                                   subtype="mp4" if f.suffix == ".mp4" else "octet-stream", filename=f.name)
+            else:
+                log.warning("not attaching %s (missing or over %d MB)", f.name, MAX_ATTACH_BYTES // 2**20)
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=180 if attachments else 30) as s:  # a 6 MB video takes ~50 s
             s.login(user, pw)
             s.send_message(msg)
         return True

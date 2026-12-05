@@ -58,8 +58,8 @@ ${it.anim ? it.anim(`#it${i}`, at, step).split("\n").map(l => "      " + l).join
       .item { position: absolute; left: 0; top: 0; width: 892px; height: 498px; overflow: hidden; opacity: 0; }
       #it0 { opacity: 1; }
       #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
-      #ctr { position: absolute; left: 22px; top: 18px; padding: 6px 16px; border-radius: 12px; background: rgba(5,5,4,0.75); font-family: "Lato", sans-serif; font-weight: 700; font-size: 28px; letter-spacing: 0.15em; color: var(--gold-hi); }
-      #note { position: absolute; right: 22px; top: 18px; padding: 6px 16px; border-radius: 12px; background: rgba(5,5,4,0.75); font-family: "Lato", sans-serif; font-weight: 700; font-size: 28px; letter-spacing: 0.1em; color: var(--ink); }
+      #ctr { position: absolute; left: 22px; top: 18px; padding: 6px 16px; border-radius: 12px; background: var(--ink); opacity: 0.92; font-family: "Lato", sans-serif; font-weight: 700; font-size: 28px; letter-spacing: 0.15em; color: var(--bg); }
+      #note { position: absolute; right: 22px; top: 18px; padding: 6px 16px; border-radius: 12px; background: var(--ink); opacity: 0.92; font-family: "Lato", sans-serif; font-weight: 700; font-size: 28px; letter-spacing: 0.1em; color: var(--bg); }
       #list { position: absolute; left: 0; top: 1004px; width: 1080px; height: 300px; }
       .li { position: absolute; font-family: "Nunito", sans-serif; font-weight: 800; font-size: ${rows > 5 ? 30 : 34}px; white-space: nowrap; }
       .li .nm { display: inline-block; opacity: 0; }

@@ -116,7 +116,12 @@ def _ready(folder: Path, rules: dict[str, Any]) -> list[str]:
 
 def _email(day: str, s: dict[str, Any], rec: dict[str, Any], cfg: dict[str, Any]) -> None:
     ok = rec["published"]
-    lines = [f"Topic: {s['topic']} ({s['template']})", f"Instagram: {rec.get('ig_url') or rec.get('ig_error', 'not set up')}"]
+    if rec.get("ig_mode") == "manual":
+        ig = ("post it yourself: save the attached final.mp4, post it as a Reel in the Instagram app, add a trending sound "
+              f"(keep the original audio low), set the cover around {rec.get('cover_ms', 2000) / 1000:.1f}s, paste the caption below.")
+    else:
+        ig = rec.get("ig_url") or rec.get("ig_error", "not set up")
+    lines = [f"Topic: {s['topic']} ({s['template']})", f"Instagram: {ig}"]
     if rec.get("tiktok_mode") == "inbox":
         lines.append("TikTok: draft is in your TikTok inbox. Open TikTok, tap the notification, paste the caption below, Post.")
     elif rec.get("tiktok_publish_id"):
@@ -125,7 +130,9 @@ def _email(day: str, s: dict[str, Any], rec: dict[str, Any], cfg: dict[str, Any]
         lines.append(f"TikTok: {rec.get('tiktok_error', 'not set up')}")
     lines += ["", "Caption:", s["caption"], "", f"Music: {rec.get('music_title', '?')} (CC0)", "",
               "Pause tomorrow's post: create an empty file named PAUSED in Projects/alchemist-ai/autopost/"]
-    notify.send(f"AlchemistAI {'posted' if ok else 'FAILED to post'} {day}: {s['topic']}", "\n".join(lines), cfg)
+    attach = [Path(rec["run"]) / "final.mp4"] if rec.get("ig_mode") == "manual" else []
+    notify.send(f"AlchemistAI {'posted' if ok else 'FAILED to post'} {day}: {s['topic']}", "\n".join(lines), cfg,
+                attachments=attach)
 
 
 def cover_ms(folder: Path, s: dict[str, Any]) -> int:
@@ -161,7 +168,10 @@ def cmd_publish(folder: Path, day: str) -> int:
                            "published": False, "status": "publishing"}
     history.append(rec)  # provisional: if we die mid-post, the next run won't post again blindly
     tok = tokens.current()
-    if tok.get("ig_token"):
+    ig_manual = cfg["instagram"].get("mode", "api") == "manual"
+    if ig_manual:  # Anu posts in the Instagram app (trending audio, in-app reach); the email carries the video
+        rec["ig_mode"] = "manual"
+    elif tok.get("ig_token"):
         try:
             rec.update(publish_ig.publish(video, s["caption"], cfg, cover_ms=cover))
         except Exception as exc:
@@ -171,7 +181,7 @@ def cmd_publish(folder: Path, day: str) -> int:
             rec.update(publish_tiktok.publish(video, s["caption"], cfg, cover_ms=cover))
         except Exception as exc:
             rec["tiktok_error"] = redact(exc)[:500]
-    rec["published"] = bool(rec.get("ig_media_id") or rec.get("tiktok_publish_id"))
+    rec["published"] = bool(rec.get("ig_media_id") or rec.get("tiktok_publish_id") or ig_manual)
     rec["status"] = "published" if rec["published"] else "failed"
     history.update(rec["id"], **rec)
     if rec["published"] and (idea_id := s.get("source", {}).get("idea_id")):
